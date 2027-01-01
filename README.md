@@ -7,7 +7,11 @@ Built with a clean **Engine + Per-Episode** architecture so anyone can create un
 ## Features
 
 - **Mochi SVG Rig (`engine/mochi-rig.js`)**: Expressive squishy blob mascot with **6 skins** (`classic`, `matcha`, `strawberry`, `taro`, `mango`, `espresso`), **6 accessories** (`none`, `glasses`, `headphones`, `cap`, `crown`, `bowtie`), **8 moods**, and **5 floating emotes**.
-- **2-Mochi Dialogue Skit Mode (`"template": "dialogue"`)**: Put two customized Mochis on screen with directional comic speech bubbles, spotlight reactions, and **different voice tones per character** (`cute` vs `deep`) — ideal for viral skits (e.g., *Junior vs Senior Dev*, *Me vs My Brain at 2AM*).
+- **Animated Cozy Paper Backgrounds & Custom Images (`engine/backgrounds.js`)**: Choose from 6 animated scenery presets (`paper`, `city`, `mountain`, `falls`, `cafe`, `night`) OR drop any custom image/photo/AI art — set `"background"` per episode or **per scene** in Storytime Mode!
+- **3 Ready-Made Video Modes**:
+  - **Tutorial (`"template": "tutorial"`)**: Hook + numbered Cozy Paper steps + Outro CTA.
+  - **Storytime (`"template": "story"`)**: Unlimited cozy taped story-panel chapters with Mochi reacting to every beat.
+  - **2-Mochi Dialogue Skit (`"template": "dialogue"`)**: Two customized Mochis on screen with directional comic speech bubbles, spotlight reactions, and **different voice tones per character** (`cute` vs `deep`).
 - **One-Command `episode.json` Builder (`engine/make-episode.mjs`)**: Drop your script, language, voice tone, and Mochi wardrobe in one JSON file and run `npm run make` to auto-generate synced voiceover, BGM/SFX, Cozy Paper scenes, and the final MP4!
 - **Built-in Multi-Language AI Voiceover (`engine/voice-gen.mjs`)**: Generate free voiceovers + auto-synced captions in **50+ languages** (Google TTS) and **100+ languages / 300+ neural voices** (Edge TTS) — including Taglish/Filipino, English (US/PH/UK/AU), Japanese, Korean, Spanish, Indonesian, Mandarin, Hindi, French, German, Portuguese, Vietnamese, Thai, Arabic, and more!
 - **Built-in Cozy BGM & SFX (`engine/sound-gen.mjs`)**: Zero-dependency FFmpeg audio generator creates royalty-free warm lo-fi background music + pop/ding/jump sound effects automatically for every episode.
@@ -29,6 +33,7 @@ paper-mochi/
 │   └── new-episode.mjs           # Scaffolds a new episode folder
 ├── examples/
 │   ├── tutorial-sample.json      # Sample 3-step Tutorial episode config
+│   ├── storytime-sample.json     # Sample multi-scene Storytime config
 │   └── dialogue-skit-sample.json # Sample 2-Mochi Dialogue Skit config
 ├── templates/
 │   └── episode/                  # Clean starter template copied per episode
@@ -54,6 +59,9 @@ paper-mochi/
 npm install
 # 3-Step Tutorial (Matcha Mochi + Glasses)
 npm run make -- examples/tutorial-sample.json
+
+# Storytime Mode (Taro Mochi + Headphones)
+npm run make -- examples/storytime-sample.json
 
 # 2-Mochi Dialogue Skit (2 characters, 2 distinct voices!)
 npm run make -- examples/dialogue-skit-sample.json

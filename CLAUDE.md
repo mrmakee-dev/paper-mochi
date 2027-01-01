@@ -11,12 +11,14 @@ When a user asks to create a new Mochi Short, Reel, TikTok, tutorial, or 2-chara
 1. **Never overwrite `engine/` or `templates/episode/`.** Create a new folder `episodes/<slug>/episode.json`.
 2. Choose the template:
    - `"template": "tutorial"` *(default)* — Hook + up to 3 numbered Cozy Paper step cards + Outro CTA (see `examples/tutorial-sample.json`).
+   - `"template": "story"` — **Storytime Mode** with unlimited cozy story-panel scenes (`scenes[]`) and Mochi reacting to each chapter (see `examples/storytime-sample.json`).
    - `"template": "dialogue"` — **2-Mochi Dialogue Skit** with two characters (`characters.left` & `characters.right`), directional speech bubbles, reactions, and distinct voice tones (see `examples/dialogue-skit-sample.json`).
 3. Customize Mochi & Audio:
    - **Skins**: `classic`, `matcha`, `strawberry`, `taro`, `mango`, `espresso`
    - **Accessories**: `none`, `glasses`, `headphones`, `cap`, `crown`, `bowtie`
    - **Moods**: `happy`, `excited`, `thinking`, `shocked`, `sad`, `smug`, `angry`, `proud`
    - **Emotes**: `idea`, `sparkle`, `exclaim`, `question`, `sweat`
+   - **Backgrounds (`background`)**: `paper` (default), `city`, `mountain`, `falls`, `cafe`, `night`, OR any custom image path/URL (supported per episode and per scene in `"template": "story"`!)
    - **Languages (`language`)**: 50+ languages (`taglish`, `tl`, `en-us`, `en-ph`, `en-uk`, `ja`, `ko`, `es`, `id`, `zh`, `vi`, `th`, `hi`, `fr`, `de`, `pt`, `it`, `ar`, or any ISO code)
    - **Voice Tones (`tone`)**: `normal`, `cute`, `chibi`, `deep`
 4. Run the one-command builder (generates synced voiceover, captions, cozy BGM/SFX, HTML scenes, and final 9:16 MP4):

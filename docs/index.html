@@ -12,6 +12,7 @@
     />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <script src="mochi-rig.js"></script>
+    <script src="backgrounds.js"></script>
     <style>
       :root {
         --paper: #FBF7EE;
@@ -210,15 +211,19 @@
         border-radius: 18px;
       }
       .stage-box {
+        position: relative;
+        overflow: hidden;
         background: var(--card);
         border: 3px solid var(--ink);
         border-radius: 18px;
-        height: 280px;
+        height: 320px;
         display: flex;
         align-items: center;
         justify-content: center;
         box-shadow: var(--shadow-sm);
       }
+      #demo-bg { position: absolute; inset: 0; z-index: 0; }
+      #demo-mochi { position: relative; z-index: 1; }
       .stage-box .mochi-svg { width: 240px; height: 240px; }
       .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
       .ctrl-label {
@@ -367,9 +372,13 @@ npm run render -- episodes/ep02-my-story --output episodes/ep02-my-story/output/
 
           <div class="playground">
             <div class="stage-box">
+              <div id="demo-bg"></div>
               <div id="demo-mochi"></div>
             </div>
             <div>
+              <div class="ctrl-label">Background Scenery (6 Animated Presets + Custom Image)</div>
+              <div class="btn-group" id="bg-btns"></div>
+
               <div class="ctrl-label">Skins (6 Flavors)</div>
               <div class="btn-group" id="skin-btns"></div>
 
@@ -390,12 +399,15 @@ npm run render -- episodes/ep02-my-story --output episodes/ep02-my-story/output/
             </div>
           </div>
 
-          <h3>One-Command <code>episode.json</code> Builder (Tutorial &amp; 2-Mochi Dialogue Skit)</h3>
-          <p>Skip editing HTML! Put your script, language, voice tone, and Mochi wardrobe in one JSON file — supports both <strong>Tutorial</strong> and <strong>2-Mochi Dialogue Skit</strong> (<code>"template": "dialogue"</code> with two voices, speech bubbles, and reactions):</p>
+          <h3>One-Command <code>episode.json</code> Builder (Tutorial, Storytime &amp; 2-Mochi Skit)</h3>
+          <p>Skip editing HTML! Put your script, language, voice tone, and Mochi wardrobe in one JSON file — supports <strong>Tutorial</strong>, <strong>Storytime</strong> (<code>"template": "story"</code>), and <strong>2-Mochi Dialogue Skit</strong> (<code>"template": "dialogue"</code>):</p>
           <div class="code-wrap">
             <button class="copy-btn" data-copy>Copy</button>
             <pre># 3-Step Tutorial mode (Matcha Mochi + Glasses)
 npm run make -- examples/tutorial-sample.json
+
+# Storytime mode (Taro Mochi + Headphones, multi-scene story cards!)
+npm run make -- examples/storytime-sample.json
 
 # 2-Mochi Dialogue Skit mode (2 characters, dual voices!)
 npm run make -- examples/dialogue-skit-sample.json</pre>
@@ -516,8 +528,9 @@ npm run sync-audio -- path/to/my-voice.mp3 --episode episodes/ep02-my-story</pre
     </div>
 
     <script>
-      // Mount live Mochi playground
+      // Mount live Mochi playground + Scenery switcher
       const mochi = window.MochiRig.mount("#demo-mochi", "doc-mochi", { skin: "classic", accessory: "none" });
+      const bgPresets = window.MochiBG.PRESETS;
       const skins = Object.keys(window.MochiRig.SKINS);
       const accessories = window.MochiRig.ACCESSORIES;
       const moods = ["happy", "excited", "thinking", "shocked", "sad", "smug", "angry", "proud"];
@@ -527,6 +540,27 @@ npm run sync-audio -- path/to/my-voice.mp3 --episode episodes/ep02-my-story</pre
         const tl = gsap.timeline();
         fn(tl);
       }
+
+      const bgWrap = document.getElementById("bg-btns");
+      let bgTl = null;
+      function setDocBg(name) {
+        if (bgTl) bgTl.kill();
+        const bg = window.MochiBG.mount("#demo-bg", name, "doc-bg");
+        bgTl = gsap.timeline();
+        bg.animate(bgTl, 0, 12);
+      }
+      bgPresets.forEach((bgName) => {
+        const b = document.createElement("button");
+        b.className = "btn" + (bgName === "paper" ? " active" : "");
+        b.textContent = bgName;
+        b.onclick = () => {
+          bgWrap.querySelectorAll(".btn").forEach((el) => el.classList.remove("active"));
+          b.classList.add("active");
+          setDocBg(bgName);
+        };
+        bgWrap.appendChild(b);
+      });
+      setDocBg("paper");
 
       const skinWrap = document.getElementById("skin-btns");
       skins.forEach((s) => {

@@ -1,0 +1,57 @@
+{
+  "template": "story",
+  "slug": "storytime-sample",
+  "badge": "STORYTIME • EP. 01",
+  "title": "Weekend Escape",
+  "handle": "@yourhandle",
+  "language": "taglish",
+  "tone": "cute",
+  "speed": 1.12,
+  "mochi": {
+    "skin": "taro",
+    "accessory": "headphones"
+  },
+  "scenes": [
+    {
+      "label": "FRIDAY NIGHT",
+      "headline": "Pagod na sa buong linggong trabaho...",
+      "sub": "Kailangan na ng pahinga!",
+      "text": "Biyernes ng gabi, pagod na pagod na ako sa buong linggong trabaho.",
+      "background": "night",
+      "accent": "#FFD166",
+      "mood": "sad",
+      "emote": "sweat"
+    },
+    {
+      "label": "SATURDAY 7AM",
+      "headline": "Kape muna sa cozy cafe!",
+      "sub": "Sabay plano ng roadtrip",
+      "text": "Kaya Sabado ng umaga, nag-kape muna ako sa cozy cafe bago umalis!",
+      "background": "cafe",
+      "accent": "#FF8A65",
+      "mood": "happy",
+      "emote": "idea"
+    },
+    {
+      "label": "THE HIKE",
+      "headline": "Diretso sa bundok!",
+      "sub": "Preskong hangin at ulap",
+      "text": "Nag-hike kami sa bundok at sobrang presko ng hangin at mga ulap!",
+      "background": "mountain",
+      "accent": "#A8E6CF",
+      "mood": "proud",
+      "emote": "sparkle"
+    },
+    {
+      "label": "THE REWARD",
+      "headline": "At nakita namin ang falls!",
+      "sub": "Save & plan your weekend!",
+      "text": "At sa dulo, nakita namin ang napakagandang falls! Worth it talaga mag-break!",
+      "background": "falls",
+      "accent": "#7EC8E3",
+      "mood": "excited",
+      "emote": "sparkle",
+      "jump": true
+    }
+  ]
+}
