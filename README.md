@@ -27,10 +27,12 @@ paper-mochi/
 │   ├── mochi-rig.js              # Core Mochi SVG character rig
 │   ├── sound-gen.mjs             # Procedural FFmpeg BGM & SFX generator
 │   └── new-episode.mjs           # Scaffolds a new episode folder
+├── examples/
+│   ├── tutorial-sample.json      # Sample 3-step Tutorial episode config
+│   └── dialogue-skit-sample.json # Sample 2-Mochi Dialogue Skit config
 ├── templates/
 │   └── episode/                  # Clean starter template copied per episode
-├── episodes/
-│   └── ep01-coding-tips/         # Example 15s Taglish episode (with BGM + SFX)
+├── episodes/                     # Local generated episodes (gitignored)
 ├── scripts/
 │   └── pipeline.mjs              # FFmpeg + Whisper voiceover-to-captions script
 └── package.json
@@ -51,10 +53,10 @@ paper-mochi/
 ```bash
 npm install
 # 3-Step Tutorial (Matcha Mochi + Glasses)
-npm run make -- episodes/ep02-vscode-shortcuts/episode.json
+npm run make -- examples/tutorial-sample.json
 
-# 2-Mochi Dialogue Skit (Junior Dev vs Senior Dev, 2 distinct voices!)
-npm run make -- episodes/ep03-dev-skit/episode.json
+# 2-Mochi Dialogue Skit (2 characters, 2 distinct voices!)
+npm run make -- examples/dialogue-skit-sample.json
 ```
 
 ### Or Create & Customize Manually

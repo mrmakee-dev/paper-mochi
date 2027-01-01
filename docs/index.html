@@ -395,10 +395,10 @@ npm run render -- episodes/ep02-my-story --output episodes/ep02-my-story/output/
           <div class="code-wrap">
             <button class="copy-btn" data-copy>Copy</button>
             <pre># 3-Step Tutorial mode (Matcha Mochi + Glasses)
-npm run make -- episodes/ep02-vscode-shortcuts/episode.json
+npm run make -- examples/tutorial-sample.json
 
-# 2-Mochi Dialogue Skit mode (Junior Dev vs Senior Dev, dual voices!)
-npm run make -- episodes/ep03-dev-skit/episode.json</pre>
+# 2-Mochi Dialogue Skit mode (2 characters, dual voices!)
+npm run make -- examples/dialogue-skit-sample.json</pre>
           </div>
 
           <h3>Mochi Rig API</h3>
@@ -493,8 +493,9 @@ npm run sync-audio -- path/to/my-voice.mp3 --episode episodes/ep02-my-story</pre
 │   ├── voice-gen.mjs             # Multi-language TTS + caption sync
 │   ├── sound-gen.mjs             # Procedural FFmpeg BGM &amp; SFX generator
 │   └── new-episode.mjs           # Scaffolds new episode folders
+├── examples/                     # Clean sample JSONs (tutorial &amp; dialogue skit)
 ├── templates/episode/            # Clean starter template
-├── episodes/ep01-coding-tips/    # Sample Taglish episode
+├── episodes/                     # Your local generated episodes (gitignored)
 └── scripts/pipeline.mjs          # FFmpeg + Whisper sync for custom recordings</pre>
           </div>
         </section>

@@ -1,0 +1,55 @@
+{
+  "template": "dialogue",
+  "slug": "dialogue-skit-sample",
+  "badge": "PAPERMOCHI • SKIT",
+  "title": "Me vs My Brain at 2AM",
+  "handle": "@yourhandle",
+  "language": "taglish",
+  "speed": 1.12,
+  "characters": {
+    "left": {
+      "name": "Me",
+      "skin": "strawberry",
+      "accessory": "cap",
+      "tone": "cute",
+      "color": "#FFD166"
+    },
+    "right": {
+      "name": "My Brain",
+      "skin": "taro",
+      "accessory": "glasses",
+      "tone": "deep",
+      "color": "#7EC8E3"
+    }
+  },
+  "dialogue": [
+    {
+      "speaker": "left",
+      "text": "Matutulog na ako nang maaga ngayong gabi!",
+      "mood": "happy",
+      "otherMood": "smug",
+      "emote": "sparkle"
+    },
+    {
+      "speaker": "right",
+      "text": "Wait lang! Paano kung gumawa muna tayo ng bagong side project ngayon?",
+      "mood": "excited",
+      "otherMood": "shocked",
+      "emote": "idea"
+    },
+    {
+      "speaker": "left",
+      "text": "Alas-dos na ng madaling araw, may pasok pa tayo bukas!",
+      "mood": "angry",
+      "otherMood": "smug",
+      "emote": "exclaim"
+    },
+    {
+      "speaker": "right",
+      "text": "Isang feature lang promise... tapos mag-kape na tayo!",
+      "mood": "proud",
+      "otherMood": "sad",
+      "emote": "sweat"
+    }
+  ]
+}

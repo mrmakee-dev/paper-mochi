@@ -1,0 +1,51 @@
+{
+  "slug": "tutorial-sample",
+  "badge": "PAPERMOCHI • TUTORIAL",
+  "title": "3 Quick",
+  "highlight": "Tips!",
+  "subtitle": "Built with PaperMochi Engine",
+  "stepsHeader": "3 Easy Steps",
+  "handle": "@yourhandle",
+  "language": "taglish",
+  "tone": "cute",
+  "speed": 1.12,
+  "mochi": {
+    "skin": "matcha",
+    "accessory": "glasses"
+  },
+  "hook": {
+    "text": "Gusto mo bang gumawa ng cute na Shorts video gamit ang isang JSON file lang?",
+    "mood": "shocked",
+    "wakeMood": "excited",
+    "emote": "exclaim"
+  },
+  "steps": [
+    {
+      "title": "Pick Mochi Style",
+      "desc": "Pumili ng skin, accessory, at mood",
+      "text": "Una, pumili ng sarili mong Mochi skin at accessory.",
+      "mood": "thinking",
+      "emote": "idea"
+    },
+    {
+      "title": "Choose Language",
+      "desc": "50+ languages + voice tone presets",
+      "text": "Pangalawa, ilagay ang script at piliin ang gusto mong language.",
+      "mood": "smug",
+      "emote": "sparkle"
+    },
+    {
+      "title": "Run npm run make",
+      "desc": "Auto voiceover, BGM, captions & MP4!",
+      "text": "Pangatlo, i-run ang npm run make at ready na ang video mo!",
+      "mood": "proud",
+      "emote": "sparkle"
+    }
+  ],
+  "outro": {
+    "title": "Try PaperMochi!",
+    "pill": "Save & Star on GitHub!",
+    "text": "Save mo ito at gawa ka na ng sarili mong episode!",
+    "mood": "excited"
+  }
+}

@@ -10,8 +10,8 @@ When a user asks to create a new Mochi Short, Reel, TikTok, tutorial, or 2-chara
 
 1. **Never overwrite `engine/` or `templates/episode/`.** Create a new folder `episodes/<slug>/episode.json`.
 2. Choose the template:
-   - `"template": "tutorial"` *(default)* — Hook + up to 3 numbered Cozy Paper step cards + Outro CTA (see `episodes/ep02-vscode-shortcuts/episode.json`).
-   - `"template": "dialogue"` — **2-Mochi Dialogue Skit** with two characters (`characters.left` & `characters.right`), directional speech bubbles, reactions, and distinct voice tones (see `episodes/ep03-dev-skit/episode.json`).
+   - `"template": "tutorial"` *(default)* — Hook + up to 3 numbered Cozy Paper step cards + Outro CTA (see `examples/tutorial-sample.json`).
+   - `"template": "dialogue"` — **2-Mochi Dialogue Skit** with two characters (`characters.left` & `characters.right`), directional speech bubbles, reactions, and distinct voice tones (see `examples/dialogue-skit-sample.json`).
 3. Customize Mochi & Audio:
    - **Skins**: `classic`, `matcha`, `strawberry`, `taro`, `mango`, `espresso`
    - **Accessories**: `none`, `glasses`, `headphones`, `cap`, `crown`, `bowtie`
