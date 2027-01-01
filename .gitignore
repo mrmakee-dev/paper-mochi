@@ -1,7 +1,35 @@
+# Dependencies & logs
 node_modules/
+npm-debug.log*
+*.log
+
+# HyperFrames build cache, check reports & thumbnails
 .hyperframes/
+**/.hyperframes/
 .thumbnails/
-output/*.mp4
-assets/voice.json
+**/.thumbnails/
+
+# Rendered video outputs (users render locally)
+output/
+**/output/
+*.mp4
+*.mov
+*.webm
+
+# Generated BGM/SFX, personal voiceovers & Whisper temp outputs
+**/assets/audio/*.mp3
+**/assets/audio/*.wav
+**/assets/voice.*
+**/assets/transcript.json
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
 .DS_Store
 Thumbs.db
+desktop.ini
+.vscode/
+.idea/

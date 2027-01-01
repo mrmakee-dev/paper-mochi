@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      font-family: "Nunito", sans-serif;
+    }
+    .caption-stage {
+      position: absolute;
+      bottom: 480px;
+      width: 820px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .caption-line {
+      position: absolute;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      background: #FFFDF8;
+      border: 5px solid #1F1D1A;
+      border-radius: 28px;
+      padding: 20px 34px;
+      box-shadow: 9px 9px 0 #1F1D1A;
+      opacity: 0;
+    }
+    .cap-word {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #6B655D;
+      padding: 4px 10px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions-host" data-width="1080" data-height="1920">
+    <div id="caption-stage" class="caption-stage"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const stage = document.querySelector("#caption-stage");
+    const cues = window.MOCHI_CAPTIONS || [];
+
+    cues.forEach((cue, ci) => {
+      const line = document.createElement("div");
+      line.className = "caption-line";
+      line.id = "cap-line-" + ci;
+
+      const wordEls = cue.words.map((item, wi) => {
+        const span = document.createElement("span");
+        span.className = "cap-word";
+        span.id = "cap-w-" + ci + "-" + wi;
+        span.textContent = item.w;
+        line.appendChild(span);
+        return { el: span, item };
+      });
+
+      stage.appendChild(line);
+
+      // Show caption pill
+      tl.set(line, { visibility: "visible" }, cue.start);
+      tl.fromTo(
+        line,
+        { opacity: 0, y: 24, scale: 0.92 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: "back.out(1.7)" },
+        cue.start
+      );
+
+      // Highlight each word in sync with Whisper word timestamps
+      wordEls.forEach(({ el, item }) => {
+        const bg = item.accent ? "#FFD166" : "transparent";
+        const col = "#1F1D1A";
+        tl.to(
+          el,
+          { color: col, backgroundColor: bg, scale: item.accent ? 1.1 : 1.05, duration: 0.08, ease: "power2.out" },
+          item.s
+        );
+        tl.to(
+          el,
+          { scale: 1, duration: 0.1, ease: "power2.out" },
+          Math.max(item.s + 0.09, item.e - 0.05)
+        );
+      });
+
+      // Hide caption pill right at cue.end with deterministic hard kill
+      tl.to(
+        line,
+        { opacity: 0, y: -14, scale: 0.95, duration: 0.14, ease: "power2.in" },
+        Math.max(cue.start + 0.2, cue.end - 0.14)
+      );
+      tl.set(line, { opacity: 0, visibility: "hidden" }, cue.end);
+    });
+
+    window.__timelines["captions-host"] = tl;
+  </script>
+</template>

@@ -7,9 +7,8 @@
     {"id":"accentCoral","type":"color","label":"Accent Coral","default":"#FF8A65"},
     {"id":"accentButter","type":"color","label":"Accent Butter","default":"#FFD166"},
     {"id":"accentSky","type":"color","label":"Accent Sky","default":"#7EC8E3"},
-    {"id":"hookTitle","type":"string","label":"Hook Title","default":"Stop Using Stickmen!"},
-    {"id":"hookSub","type":"string","label":"Hook Subtitle","default":"3-Step Mascot Shorts Pipeline"},
-    {"id":"ctaText","type":"string","label":"Outro CTA","default":"Save & Build Yours!"}
+    {"id":"hookSub","type":"string","label":"Hook Subtitle","default":"3 Quick Hacks para Gising!"},
+    {"id":"ctaText","type":"string","label":"Outro CTA","default":"Gising na, Dev!"}
   ]'
 >
   <head>
@@ -51,7 +50,6 @@
         height: 1920px;
         overflow: hidden;
       }
-      /* Cozy Paper Dot-Grid Background */
       #paper-canvas {
         position: absolute;
         inset: 0;
@@ -78,67 +76,89 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="12"
+      data-duration="15"
       data-width="1080"
       data-height="1920"
     >
       <div id="paper-canvas"></div>
 
-      <!-- Scene 1: Storytelling Hook (0s - 4s) -->
+      <!-- Scene 1: Hook (0s - 3.8s) -->
       <div
         id="scene-hook"
         class="clip scene-host"
         data-composition-id="scene-hook"
         data-composition-src="compositions/scene-hook.html"
         data-start="0"
-        data-duration="4"
+        data-duration="3.8"
         data-track-index="0"
         data-track-kind="graphics"
         data-width="1080"
         data-height="1920"
       ></div>
 
-      <!-- Scene 2: Tutorial Breakdown (4s - 9s) -->
+      <!-- Scene 2: 3 Tips (3.8s - 11.8s) -->
       <div
         id="scene-tutorial"
         class="clip scene-host"
         data-composition-id="scene-tutorial"
         data-composition-src="compositions/scene-tutorial.html"
-        data-start="4"
-        data-duration="5"
+        data-start="3.8"
+        data-duration="8.0"
         data-track-index="0"
         data-track-kind="graphics"
         data-width="1080"
         data-height="1920"
       ></div>
 
-      <!-- Scene 3: Outro / CTA (9s - 12s) -->
+      <!-- Scene 3: Outro / CTA (11.8s - 15.0s) -->
       <div
         id="scene-outro"
         class="clip scene-host"
         data-composition-id="scene-outro"
         data-composition-src="compositions/scene-outro.html"
-        data-start="9"
-        data-duration="3"
+        data-start="11.8"
+        data-duration="3.2"
         data-track-index="0"
         data-track-kind="graphics"
         data-width="1080"
         data-height="1920"
       ></div>
 
-      <!-- Word-Synced Cozy Paper Captions Track (0s - 12s) -->
+      <!-- Captions Track (0s - 15s) -->
       <div
         id="captions-host"
         class="clip"
         data-composition-id="captions-host"
         data-composition-src="compositions/captions.html"
         data-start="0"
-        data-duration="12"
+        data-duration="15"
         data-track-index="1"
         data-track-kind="captions"
         data-width="1080"
         data-height="1920"
       ></div>
+
+      <!-- Cozy Lo-Fi BGM Track -->
+      <audio
+        id="bgm"
+        class="clip"
+        src="assets/audio/bgm.mp3"
+        data-start="0"
+        data-duration="15"
+        data-volume="0.32"
+        data-fade-in="0.5"
+        data-fade-out="0.8"
+        data-track-index="2"
+      ></audio>
+
+      <!-- Timed UI & Mascot SFX Track -->
+      <audio id="sfx-hook-pop" class="clip" src="assets/audio/sfx-pop.mp3" data-start="0.2" data-duration="0.2" data-volume="0.65" data-track-index="3"></audio>
+      <audio id="sfx-hook-wake" class="clip" src="assets/audio/sfx-ding.mp3" data-start="1.9" data-duration="0.45" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx-tip-1" class="clip" src="assets/audio/sfx-pop.mp3" data-start="4.1" data-duration="0.2" data-volume="0.65" data-track-index="3"></audio>
+      <audio id="sfx-tip-2" class="clip" src="assets/audio/sfx-pop.mp3" data-start="6.55" data-duration="0.2" data-volume="0.65" data-track-index="3"></audio>
+      <audio id="sfx-tip-3" class="clip" src="assets/audio/sfx-ding.mp3" data-start="9.15" data-duration="0.45" data-volume="0.65" data-track-index="3"></audio>
+      <audio id="sfx-outro-jump1" class="clip" src="assets/audio/sfx-jump.mp3" data-start="12.75" data-duration="0.25" data-volume="0.6" data-track-index="3"></audio>
+      <audio id="sfx-outro-jump2" class="clip" src="assets/audio/sfx-jump.mp3" data-start="13.75" data-duration="0.25" data-volume="0.6" data-track-index="3"></audio>
     </div>
 
     <script>

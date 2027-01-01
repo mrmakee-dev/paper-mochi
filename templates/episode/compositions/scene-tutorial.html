@@ -36,7 +36,7 @@
       padding: 22px 30px;
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
       box-shadow: 9px 9px 0 #1F1D1A;
     }
     .step-num {
@@ -82,30 +82,30 @@
   </style>
 
   <div id="root" data-composition-id="scene-tutorial" data-width="1080" data-height="1920">
-    <div id="tut-header" class="tut-header">How It Works</div>
+    <div id="tut-header" class="tut-header">3 Anti-Antok Tips</div>
 
     <div class="tut-steps">
       <div id="tut-step-1" class="step-card">
         <div class="step-num c1">1</div>
         <div>
-          <div class="step-text-title">Whisper Audio Sync</div>
-          <div class="step-text-desc">Voiceover → exact word timestamps</div>
+          <div class="step-text-title">25-Min Pomodoro</div>
+          <div class="step-text-desc">25 mins code, 5 mins tayo &amp; stretch!</div>
         </div>
       </div>
 
       <div id="tut-step-2" class="step-card">
         <div class="step-num c2">2</div>
         <div>
-          <div class="step-text-title">HyperFrames + Mochi Rig</div>
-          <div class="step-text-desc">Auto-expressions &amp; cozy paper scenes</div>
+          <div class="step-text-title">Cold Water &gt; 3rd Coffee</div>
+          <div class="step-text-desc">Hydrate muna para iwas caffeine crash</div>
         </div>
       </div>
 
       <div id="tut-step-3" class="step-card">
         <div class="step-num c3">3</div>
         <div>
-          <div class="step-text-title">FFmpeg 9:16 Render</div>
-          <div class="step-text-desc">Crisp MP4 ready for Reels &amp; TikTok</div>
+          <div class="step-text-title">1 Small Bug Muna</div>
+          <div class="step-text-desc">Quick win = instant focus &amp; dopamine!</div>
         </div>
       </div>
     </div>
@@ -124,40 +124,46 @@
       0.05
     );
 
-    // Mochi enters thinking, then lights up with an idea -> proud
+    // Tip 1: Thinking + Idea
     mochi.enter(tl, 0.12, "thinking");
-    mochi.showEmote(tl, "idea", 1.35, 1.4);
-
-    // Step cards pop in sequentially
     tl.fromTo(
       "#tut-step-1",
       { opacity: 0, x: -70, scale: 0.94 },
       { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)" },
       0.28
     );
+    mochi.showEmote(tl, "idea", 0.7, 1.5);
+    mochi.talkBounce(tl, 0.8, 2.4, 0.45);
+
+    // Tip 2: Smug + Cold Water
+    mochi.setMood(tl, "smug", 2.65);
     tl.fromTo(
       "#tut-step-2",
       { opacity: 0, x: 70, scale: 0.94 },
       { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)" },
-      1.45
+      2.75
     );
-    mochi.setMood(tl, "proud", 2.55);
+    mochi.showEmote(tl, "sweat", 3.1, 1.5);
+    mochi.talkBounce(tl, 3.2, 5.0, 0.45);
+
+    // Tip 3: Proud + Sparkle
+    mochi.setMood(tl, "proud", 5.25);
     tl.fromTo(
       "#tut-step-3",
       { opacity: 0, x: -70, scale: 0.94 },
       { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)" },
-      2.65
+      5.35
     );
+    mochi.showEmote(tl, "sparkle", 5.7, 1.6);
+    mochi.talkBounce(tl, 5.8, 7.5, 0.44);
 
-    mochi.talkBounce(tl, 3.1, 4.55, 0.44);
-
-    // Clean exit before 5.0s
+    // Clean exit before 8.0s
     tl.to(["#tut-header", "#tut-step-1", "#tut-step-2", "#tut-step-3", "#tut-mochi-stage"], {
       opacity: 0,
       y: -26,
       duration: 0.24,
       ease: "power2.in",
-    }, 4.72);
+    }, 7.72);
 
     window.__timelines["scene-tutorial"] = tl;
   </script>

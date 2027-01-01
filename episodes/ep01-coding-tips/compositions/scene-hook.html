@@ -45,7 +45,7 @@
       border-radius: 6px;
     }
     .hook-title {
-      font-size: 74px;
+      font-size: 68px;
       font-weight: 900;
       line-height: 1.08;
       letter-spacing: -0.02em;
@@ -60,7 +60,7 @@
       margin-top: 10px;
     }
     .hook-sub {
-      margin-top: 22px;
+      margin-top: 20px;
       font-family: "Outfit", sans-serif;
       font-size: 36px;
       font-weight: 600;
@@ -82,15 +82,15 @@
   </style>
 
   <div id="root" data-composition-id="scene-hook" data-width="1080" data-height="1920">
-    <div id="hook-badge" class="hook-badge">EP. 01 • MOCHI STUDIO</div>
+    <div id="hook-badge" class="hook-badge">DEV TIPS • EP. 01</div>
 
     <div id="hook-card" class="hook-card">
       <div id="hook-tape" class="hook-tape"></div>
       <div class="hook-title">
-        Stop Using<br />
-        <span class="hook-highlight">Stickmen!</span>
+        Inaantok Habang<br />
+        <span class="hook-highlight">Nagko-code?</span>
       </div>
-      <div class="hook-sub" data-var-text="hookSub">3-Step Mascot Shorts Pipeline</div>
+      <div class="hook-sub" data-var-text="hookSub">3 Quick Hacks para Gising!</div>
     </div>
 
     <div id="hook-mochi-stage"></div>
@@ -103,34 +103,33 @@
     gsap.set("#hook-tape", { rotation: -2.5 });
     gsap.set("#hook-badge", { rotation: -2 });
 
-    // Badge & Sticky Note Card entrance
     tl.fromTo(
       "#hook-badge",
       { opacity: 0, y: -40, scale: 0.85 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.8)" },
-      0.08
+      { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" },
+      0.06
     );
     tl.fromTo(
       "#hook-card",
       { opacity: 0, y: -60, scale: 0.9, rotation: -3 },
-      { opacity: 1, y: 0, scale: 1, rotation: -1, duration: 0.38, ease: "back.out(1.6)" },
-      0.16
+      { opacity: 1, y: 0, scale: 1, rotation: -1, duration: 0.36, ease: "back.out(1.6)" },
+      0.14
     );
 
-    // Mochi drops in shocked, then switches to excited!
-    mochi.enter(tl, 0.25, "shocked");
-    mochi.showEmote(tl, "exclaim", 0.55, 1.1);
-    mochi.setMood(tl, "excited", 1.85);
-    mochi.showEmote(tl, "sparkle", 2.05, 1.5);
-    mochi.talkBounce(tl, 2.35, 3.65, 0.42);
+    // Sleepy/sad Mochi -> wakes up excited at "Try mo itong tatlong quick hacks!" (2.55s)
+    mochi.enter(tl, 0.15, "sad");
+    mochi.showEmote(tl, "sweat", 0.5, 1.5);
+    mochi.setMood(tl, "excited", 2.55);
+    mochi.showEmote(tl, "exclaim", 2.7, 1.5);
+    mochi.talkBounce(tl, 2.9, 4.45, 0.42);
 
-    // Clean exit before 4.0s
+    // Clean exit before 4.85s
     tl.to(["#hook-badge", "#hook-card", "#hook-mochi-stage"], {
       opacity: 0,
       y: -30,
-      duration: 0.24,
+      duration: 0.22,
       ease: "power2.in",
-    }, 3.72);
+    }, 4.58);
 
     window.__timelines["scene-hook"] = tl;
   </script>

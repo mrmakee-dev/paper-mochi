@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; font-family: "Nunito", sans-serif; color: #1F1D1A; }
+    .outro-card { position: absolute; top: 330px; width: 800px; background: #FFD166; border: 6px solid #1F1D1A; border-radius: 38px; padding: 40px 44px; text-align: center; box-shadow: 12px 12px 0 #1F1D1A; }
+    .outro-title { font-size: 70px; font-weight: 900; line-height: 1.08; }
+    .outro-pill { display: inline-block; margin-top: 24px; background: #FFFDF8; border: 5px solid #1F1D1A; border-radius: 999px; padding: 14px 36px; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; box-shadow: 6px 6px 0 #1F1D1A; }
+    #outro-mochi-stage { position: absolute; top: 720px; width: 440px; height: 440px; display: flex; align-items: center; justify-content: center; }
+    #outro-mochi-stage .mochi-svg { width: 420px; height: 420px; }
+  </style>
+  <div id="root" data-composition-id="scene-outro" data-width="1080" data-height="1920">
+    <div id="outro-card" class="outro-card">
+      <div class="outro-title">Level Up, Dev!</div>
+      <div class="outro-pill">Save &amp; Try Ngayon!</div>
+    </div>
+    <div id="outro-mochi-stage"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const mochi = window.MochiRig.mount("#outro-mochi-stage", "outro-mochi", {"skin":"matcha","accessory":"glasses"});
+    tl.fromTo("#outro-card", { opacity: 0, scale: 0.82, y: -40, rotation: 2.5 }, { opacity: 1, scale: 1, y: 0, rotation: 1, duration: 0.36, ease: "back.out(1.8)" }, 0.08);
+    mochi.enter(tl, 0.14, "excited");
+    mochi.showEmote(tl, "sparkle", 0.45, 2.2);
+    mochi.jump(tl, 0.9);
+    if (3.96 > 2.6) mochi.jump(tl, 1.85);
+    window.__timelines["scene-outro"] = tl;
+  </script>
+</template>

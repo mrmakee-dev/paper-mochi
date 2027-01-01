@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PaperMochi — Docs &amp; Interactive Rig Playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Nunito:wght@700;800;900&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="../engine/mochi-rig.js"></script>
+    <style>
+      :root {
+        --paper: #FBF7EE;
+        --card: #FFFDF8;
+        --ink: #1F1D1A;
+        --muted: #57524A;
+        --butter: #FFD166;
+        --coral: #FF8A65;
+        --sky: #7EC8E3;
+        --mint: #A8E6CF;
+        --radius: 22px;
+        --shadow: 6px 6px 0 var(--ink);
+        --shadow-sm: 4px 4px 0 var(--ink);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        background-color: var(--paper);
+        background-image: radial-gradient(rgba(31, 29, 26, 0.13) 1.6px, transparent 1.6px);
+        background-size: 28px 28px;
+        color: var(--ink);
+        font-family: "Outfit", sans-serif;
+        line-height: 1.6;
+      }
+      h1, h2, h3, h4 { font-family: "Nunito", sans-serif; font-weight: 900; letter-spacing: -0.02em; }
+      code, pre { font-family: "JetBrains Mono", monospace; }
+
+      /* Layout */
+      .layout {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 32px;
+        padding: 32px 24px 80px;
+      }
+      aside {
+        position: sticky;
+        top: 24px;
+        align-self: start;
+        background: var(--card);
+        border: 3.5px solid var(--ink);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Nunito", sans-serif;
+        font-size: 24px;
+        font-weight: 900;
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+        border-bottom: 2.5px dashed rgba(31, 29, 26, 0.2);
+      }
+      .brand-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--butter);
+        border: 3px solid var(--ink);
+      }
+      nav ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+      nav a {
+        display: block;
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 15px;
+        padding: 8px 12px;
+        border-radius: 12px;
+        border: 2px solid transparent;
+        transition: background 0.15s, border-color 0.15s, transform 0.12s;
+      }
+      nav a:hover {
+        background: var(--butter);
+        border-color: var(--ink);
+        transform: translateX(3px);
+      }
+      .gh-btn {
+        margin-top: 16px;
+        display: inline-block;
+        width: 100%;
+        text-align: center;
+        text-decoration: none;
+        background: var(--ink);
+        color: #FFFDF8;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 10px 14px;
+        border-radius: 12px;
+      }
+      .gh-btn:hover { opacity: 0.9; }
+
+      main { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+      /* Cards & Hero */
+      .card {
+        background: var(--card);
+        border: 3.5px solid var(--ink);
+        border-radius: var(--radius);
+        padding: 28px 30px;
+        box-shadow: var(--shadow);
+      }
+      .hero {
+        background: var(--butter);
+        position: relative;
+      }
+      .pill {
+        display: inline-block;
+        background: var(--card);
+        border: 2.5px solid var(--ink);
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 700;
+        box-shadow: 3px 3px 0 var(--ink);
+        margin-bottom: 14px;
+      }
+      .hero h1 { font-size: 42px; line-height: 1.1; margin-bottom: 12px; }
+      .hero p { font-size: 18px; color: #2E2A25; max-width: 660px; }
+      .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .tag {
+        background: var(--card);
+        border: 2.5px solid var(--ink);
+        border-radius: 12px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .tag.mint { background: var(--mint); }
+      .tag.sky { background: var(--sky); }
+      .tag.coral { background: var(--coral); }
+
+      section h2 {
+        font-size: 28px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      section h3 { font-size: 19px; margin: 18px 0 8px; }
+      p + p { margin-top: 10px; }
+
+      /* Code blocks */
+      .code-wrap {
+        position: relative;
+        margin: 12px 0;
+      }
+      pre {
+        background: #1F1D1A;
+        color: #FBF7EE;
+        padding: 16px 18px;
+        border-radius: 14px;
+        border: 3px solid var(--ink);
+        overflow-x: auto;
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--butter);
+        color: var(--ink);
+        border: 2px solid var(--ink);
+        border-radius: 8px;
+        padding: 4px 10px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .copy-btn:hover { background: var(--mint); }
+      p code, li code, td code {
+        background: #F2ECDD;
+        border: 1.5px solid rgba(31, 29, 26, 0.25);
+        padding: 1px 6px;
+        border-radius: 6px;
+        font-size: 0.9em;
+      }
+
+      /* Playground */
+      .playground {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 24px;
+        align-items: center;
+        margin-top: 14px;
+        padding: 20px;
+        background: var(--paper);
+        border: 3px solid var(--ink);
+        border-radius: 18px;
+      }
+      .stage-box {
+        background: var(--card);
+        border: 3px solid var(--ink);
+        border-radius: 18px;
+        height: 280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-sm);
+      }
+      .stage-box .mochi-svg { width: 240px; height: 240px; }
+      .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .ctrl-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .btn {
+        background: var(--card);
+        color: var(--ink);
+        border: 2.5px solid var(--ink);
+        border-radius: 10px;
+        padding: 7px 12px;
+        font-family: "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 14px;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 var(--ink);
+        transition: transform 0.1s, background 0.12s;
+      }
+      .btn:hover { background: var(--butter); transform: translate(-1px, -1px); }
+      .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+      .btn.active { background: var(--mint); }
+      .btn.sky { background: var(--sky); }
+      .btn.coral { background: var(--coral); }
+
+      /* Tables */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 14.5px;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 12px;
+        border: 2px solid var(--ink);
+      }
+      th { background: var(--butter); font-family: "Nunito", sans-serif; font-weight: 900; }
+      tr:nth-child(even) td { background: #FAF6EC; }
+
+      /* Grid cards */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin-top: 14px;
+      }
+      .mini-card {
+        background: var(--paper);
+        border: 2.5px solid var(--ink);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--shadow-sm);
+      }
+      .mini-card h4 { font-size: 17px; margin-bottom: 6px; }
+
+      @media (max-width: 860px) {
+        .layout { grid-template-columns: 1fr; }
+        aside { position: static; }
+        .playground { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <div class="brand"><span class="brand-dot"></span> PaperMochi</div>
+        <nav>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#quickstart">Quick Start</a></li>
+            <li><a href="#playground">Mochi Rig Playground</a></li>
+            <li><a href="#voiceover">Multi-Language Voiceover</a></li>
+            <li><a href="#audio">BGM &amp; SFX Engine</a></li>
+            <li><a href="#architecture">Project Structure</a></li>
+            <li><a href="#agent-skill">AI Agent Skill</a></li>
+          </ul>
+        </nav>
+        <a class="gh-btn" href="https://github.com/mrmakee-dev/paper-mochi" target="_blank" rel="noreferrer">
+          View on GitHub →
+        </a>
+      </aside>
+
+      <main>
+        <!-- Hero -->
+        <section id="overview" class="card hero">
+          <div class="pill">9:16 MASCOT VIDEO ENGINE</div>
+          <h1>PaperMochi Documentation</h1>
+          <p>
+            Turn scripts, ideas, or voiceovers into animated <strong>Cozy Paper</strong> vertical videos for
+            <strong>TikTok</strong>, <strong>Instagram Reels</strong>, and <strong>YouTube Shorts</strong> — powered by
+            HyperFrames, GSAP, FFmpeg, and Whisper.
+          </p>
+          <div class="hero-badges">
+            <span class="tag mint">8 Moods + 5 Emotes</span>
+            <span class="tag sky">50+ to 100+ TTS Languages</span>
+            <span class="tag coral">Zero-Dependency FFmpeg BGM/SFX</span>
+            <span class="tag">Bundled AI Agent Skill</span>
+          </div>
+        </section>
+
+        <!-- Quick Start -->
+        <section id="quickstart" class="card">
+          <h2>Quick Start</h2>
+          <p><strong>Prerequisites:</strong> Node.js v22+ and FFmpeg in your <code>PATH</code>.</p>
+
+          <h3>1. Clone &amp; Install</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy>Copy</button>
+            <pre>git clone https://github.com/mrmakee-dev/paper-mochi.git
+cd paper-mochi
+npm install</pre>
+          </div>
+
+          <h3>2. Create a New Episode</h3>
+          <p>Each video lives in its own folder under <code>episodes/</code> so the core engine stays clean.</p>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy>Copy</button>
+            <pre>npm run new-episode ep02-my-story -- --duration 15</pre>
+          </div>
+
+          <h3>3. Generate Voiceover &amp; Synced Captions</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy>Copy</button>
+            <pre>npm run gen-voice -- episodes/ep02-my-story --lang taglish --tone cute --text "Kamusta! Try mo itong bagong PaperMochi engine!"</pre>
+          </div>
+          <p>Available voice tones: <code>normal</code>, <code>cute</code>, <code>chibi</code>, <code>deep</code> — or pick any of 300+ neural voices via <code>--voice</code>.</p>
+
+          <h3>4. Preview, Check &amp; Render MP4</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy>Copy</button>
+            <pre>npm run dev -- episodes/ep02-my-story
+npm run check -- episodes/ep02-my-story
+npm run render -- episodes/ep02-my-story --output episodes/ep02-my-story/output/ep02-my-story.mp4</pre>
+          </div>
+        </section>
+
+        <!-- Interactive Mochi Rig Playground -->
+        <section id="playground" class="card">
+          <h2>Interactive Mochi Rig Playground</h2>
+          <p>Click any mood, emote, or action below to test <code>engine/mochi-rig.js</code> live in your browser!</p>
+
+          <div class="playground">
+            <div class="stage-box">
+              <div id="demo-mochi"></div>
+            </div>
+            <div>
+              <div class="ctrl-label">Skins (6 Flavors)</div>
+              <div class="btn-group" id="skin-btns"></div>
+
+              <div class="ctrl-label">Accessories (6 Items)</div>
+              <div class="btn-group" id="acc-btns"></div>
+
+              <div class="ctrl-label">Moods (with squash &amp; stretch take)</div>
+              <div class="btn-group" id="mood-btns"></div>
+
+              <div class="ctrl-label">Emotes</div>
+              <div class="btn-group" id="emote-btns"></div>
+
+              <div class="ctrl-label">Actions</div>
+              <div class="btn-group">
+                <button class="btn sky" id="act-jump">Jump</button>
+                <button class="btn coral" id="act-enter">Pop-in Enter</button>
+              </div>
+            </div>
+          </div>
+
+          <h3>One-Command <code>episode.json</code> Builder (Tutorial &amp; 2-Mochi Dialogue Skit)</h3>
+          <p>Skip editing HTML! Put your script, language, voice tone, and Mochi wardrobe in one JSON file — supports both <strong>Tutorial</strong> and <strong>2-Mochi Dialogue Skit</strong> (<code>"template": "dialogue"</code> with two voices, speech bubbles, and reactions):</p>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy>Copy</button>
+            <pre># 3-Step Tutorial mode (Matcha Mochi + Glasses)
+npm run make -- episodes/ep02-vscode-shortcuts/episode.json
+
+# 2-Mochi Dialogue Skit mode (Junior Dev vs Senior Dev, dual voices!)
+npm run make -- episodes/ep03-dev-skit/episode.json</pre>
+          </div>
+
+          <h3>Mochi Rig API</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy>Copy</button>
+            <pre>const mochi = window.MochiRig.mount("#scene-mochi-stage", "scene-mochi", {
+  skin: "matcha",      // classic | matcha | strawberry | taro | mango | espresso
+  accessory: "glasses" // none | glasses | headphones | cap | crown | bowtie
+});
+
+mochi.enter(tl, 0.2, "shocked");        // Squash-and-stretch entrance
+mochi.setMood(tl, "excited", 1.8);      // Anticipation -> squash -> face swap -> settle
+mochi.showEmote(tl, "idea", 2.0, 1.4);  // idea | sparkle | exclaim | question | sweat
+mochi.talkBounce(tl, 2.2, 4.0, 0.44);   // Rhythmic talking bounce
+mochi.jump(tl, 4.2);                    // Celebratory jump</pre>
+          </div>
+        </section>
+
+        <!-- Multi-Language Voiceover -->
+        <section id="voiceover" class="card">
+          <h2>Multi-Language Voiceover</h2>
+          <p>
+            <code>engine/voice-gen.mjs</code> supports <strong>50+ languages</strong> out-of-the-box via Google
+            Multilingual TTS and <strong>100+ languages / 300+ neural voices</strong> via Edge TTS — no API keys or
+            Python required. It outputs a loudness-normalized <code>assets/audio/voice.mp3</code> and auto-synced
+            <code>assets/captions-data.js</code>.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Preset (<code>--lang</code>)</th>
+                <th>Language</th>
+                <th>Google Code</th>
+                <th>Edge Neural Voice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>taglish</code> / <code>tl</code></td><td>Filipino / Taglish (Female)</td><td><code>tl</code></td><td><code>fil-PH-BlessicaNeural</code></td></tr>
+              <tr><td><code>tl-male</code></td><td>Filipino / Taglish (Male)</td><td><code>tl</code></td><td><code>fil-PH-AngeloNeural</code></td></tr>
+              <tr><td><code>en-us</code></td><td>English (US)</td><td><code>en</code></td><td><code>en-US-AriaNeural</code></td></tr>
+              <tr><td><code>en-ph</code></td><td>English (Philippines)</td><td><code>en</code></td><td><code>en-PH-RosaNeural</code></td></tr>
+              <tr><td><code>en-uk</code></td><td>English (UK)</td><td><code>en-GB</code></td><td><code>en-GB-SoniaNeural</code></td></tr>
+              <tr><td><code>ja</code> / <code>ko</code></td><td>Japanese / Korean</td><td><code>ja</code> / <code>ko</code></td><td><code>ja-JP-NanamiNeural</code> / <code>ko-KR-SunHiNeural</code></td></tr>
+              <tr><td><code>es</code> / <code>fr</code> / <code>de</code></td><td>Spanish / French / German</td><td><code>es</code> / <code>fr</code> / <code>de</code></td><td><code>es-ES-ElviraNeural</code>, etc.</td></tr>
+              <tr><td><code>id</code> / <code>zh</code> / <code>vi</code> / <code>th</code> / <code>hi</code></td><td>Indonesian, Mandarin, Vietnamese, Thai, Hindi</td><td>ISO code</td><td>Neural voices</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Using Your Own Recorded Voice (FFmpeg + Whisper)</h3>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy>Copy</button>
+            <pre>pip install -U openai-whisper
+npm run sync-audio -- path/to/my-voice.mp3 --episode episodes/ep02-my-story</pre>
+          </div>
+        </section>
+
+        <!-- BGM & SFX -->
+        <section id="audio" class="card">
+          <h2>Procedural BGM &amp; SFX Engine</h2>
+          <p>
+            <code>engine/sound-gen.mjs</code> uses pure FFmpeg synthesis to generate royalty-free audio assets for every
+            episode with zero copyright risk:
+          </p>
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>bgm.mp3</h4>
+              <p>Warm lo-fi chord loop with gentle fade-in/out. Duck to <code>data-volume="0.16"</code> under voiceover.</p>
+            </div>
+            <div class="mini-card">
+              <h4>sfx-pop.mp3 / sfx-ding.mp3 / sfx-jump.mp3</h4>
+              <p>Crisp mascot &amp; card sound effects synced to entrances, mood changes, and jumps.</p>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy>Copy</button>
+            <pre>npm run gen-sound -- episodes/ep02-my-story --duration 20</pre>
+          </div>
+        </section>
+
+        <!-- Project Structure -->
+        <section id="architecture" class="card">
+          <h2>Project Structure</h2>
+          <div class="code-wrap">
+            <pre>paper-mochi/
+├── .agents/skills/mochi-shorts/
+│   └── SKILL.md                  # Auto-discovered AI coding agent skill
+├── docs/
+│   └── index.html                # This Cozy Paper docs &amp; playground site
+├── engine/
+│   ├── mochi-rig.js              # Core Mochi SVG character rig
+│   ├── voice-gen.mjs             # Multi-language TTS + caption sync
+│   ├── sound-gen.mjs             # Procedural FFmpeg BGM &amp; SFX generator
+│   └── new-episode.mjs           # Scaffolds new episode folders
+├── templates/episode/            # Clean starter template
+├── episodes/ep01-coding-tips/    # Sample Taglish episode
+└── scripts/pipeline.mjs          # FFmpeg + Whisper sync for custom recordings</pre>
+          </div>
+        </section>
+
+        <!-- AI Agent Skill -->
+        <section id="agent-skill" class="card">
+          <h2>Using with AI Coding Agents</h2>
+          <p>
+            PaperMochi ships with a built-in skill at <code>.agents/skills/mochi-shorts/SKILL.md</code>. Open the repo
+            in <strong>Antigravity</strong>, <strong>Claude Code</strong>, or <strong>Cursor</strong> and prompt:
+          </p>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy>Copy</button>
+            <pre>Create a 15-second PaperMochi Short in English about 3 VS Code shortcuts, generate the voiceover, and render it to MP4.</pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Mount live Mochi playground
+      const mochi = window.MochiRig.mount("#demo-mochi", "doc-mochi", { skin: "classic", accessory: "none" });
+      const skins = Object.keys(window.MochiRig.SKINS);
+      const accessories = window.MochiRig.ACCESSORIES;
+      const moods = ["happy", "excited", "thinking", "shocked", "sad", "smug", "angry", "proud"];
+      const emotes = ["idea", "sparkle", "exclaim", "question", "sweat"];
+
+      function play(fn) {
+        const tl = gsap.timeline();
+        fn(tl);
+      }
+
+      const skinWrap = document.getElementById("skin-btns");
+      skins.forEach((s) => {
+        const b = document.createElement("button");
+        b.className = "btn" + (s === "classic" ? " active" : "");
+        b.textContent = s;
+        b.onclick = () => {
+          skinWrap.querySelectorAll(".btn").forEach((el) => el.classList.remove("active"));
+          b.classList.add("active");
+          mochi.setSkin(s);
+          play((tl) => mochi.jump(tl, 0));
+        };
+        skinWrap.appendChild(b);
+      });
+
+      const accWrap = document.getElementById("acc-btns");
+      accessories.forEach((a) => {
+        const b = document.createElement("button");
+        b.className = "btn" + (a === "none" ? " active" : "");
+        b.textContent = a;
+        b.onclick = () => {
+          accWrap.querySelectorAll(".btn").forEach((el) => el.classList.remove("active"));
+          b.classList.add("active");
+          mochi.setAccessory(a);
+          play((tl) => mochi.setMood(tl, "excited", 0));
+        };
+        accWrap.appendChild(b);
+      });
+
+      const moodWrap = document.getElementById("mood-btns");
+      moods.forEach((m) => {
+        const b = document.createElement("button");
+        b.className = "btn" + (m === "happy" ? " active" : "");
+        b.textContent = m;
+        b.onclick = () => {
+          moodWrap.querySelectorAll(".btn").forEach((el) => el.classList.remove("active"));
+          b.classList.add("active");
+          play((tl) => mochi.setMood(tl, m, 0));
+        };
+        moodWrap.appendChild(b);
+      });
+
+      const emoteWrap = document.getElementById("emote-btns");
+      emotes.forEach((e) => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = e;
+        b.onclick = () => play((tl) => mochi.showEmote(tl, e, 0, 1.4));
+        emoteWrap.appendChild(b);
+      });
+
+      document.getElementById("act-jump").onclick = () => play((tl) => mochi.jump(tl, 0));
+      document.getElementById("act-enter").onclick = () => play((tl) => mochi.enter(tl, 0, "excited"));
+
+      // Initial entrance
+      play((tl) => mochi.enter(tl, 0.1, "happy"));
+
+      // Copy buttons
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = btn.parentElement.querySelector("pre").innerText;
+          navigator.clipboard.writeText(code);
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = "Copy"), 1400);
+        });
+      });
+    </script>
+  </body>
+</html>

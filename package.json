@@ -8,10 +8,16 @@
     "url": "https://github.com/mrmakee-dev/paper-mochi.git"
   },
   "scripts": {
+    "make": "node engine/make-episode.mjs",
+    "new-episode": "node engine/new-episode.mjs",
+    "gen-sound": "node engine/sound-gen.mjs",
+    "gen-voice": "node engine/voice-gen.mjs",
+    "sync-audio": "node scripts/pipeline.mjs",
     "dev": "npx --yes hyperframes@0.10.85 preview",
     "check": "npx --yes hyperframes@0.10.85 check",
-    "render": "npx --yes hyperframes@0.10.85 render",
-    "share": "npx --yes hyperframes@0.10.85 share",
-    "sync-audio": "node scripts/pipeline.mjs"
+    "render": "npx --yes hyperframes@0.10.85 render"
+  },
+  "dependencies": {
+    "edge-tts-universal": "^1.4.0"
   }
 }

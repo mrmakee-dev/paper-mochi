@@ -33,13 +33,14 @@ const modelIdx = args.indexOf("--model");
 const model = modelIdx !== -1 && args[modelIdx + 1] ? args[modelIdx + 1] : "base";
 const langIdx = args.indexOf("--lang");
 const lang = langIdx !== -1 && args[langIdx + 1] ? args[langIdx + 1] : null;
+const epIdx = args.indexOf("--episode");
+const projectRoot = epIdx !== -1 && args[epIdx + 1] ? path.resolve(args[epIdx + 1]) : process.cwd();
 
 if (!fs.existsSync(inputAudio)) {
   console.error(`Error: Audio file not found: ${inputAudio}`);
   process.exit(1);
 }
 
-const projectRoot = process.cwd();
 const assetsDir = path.join(projectRoot, "assets");
 fs.mkdirSync(assetsDir, { recursive: true });
 

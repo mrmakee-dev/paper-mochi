@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/mochi-rig.js"></script>
+    <script src="assets/captions-data.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #FBF7EE; font-family: "Nunito", sans-serif; color: #1F1D1A; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #paper-canvas { position: absolute; inset: 0; background-color: #FBF7EE; background-image: radial-gradient(rgba(31, 29, 26, 0.14) 2.2px, transparent 2.2px); background-size: 38px 38px; z-index: 0; }
+      .scene-host { position: absolute; inset: 0; z-index: 1; }
+      #captions-host { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.64" data-width="1080" data-height="1920">
+      <div id="paper-canvas"></div>
+      <div id="creator-handle" style="position:absolute;top:155px;right:96px;z-index:4;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:rgba(31,29,26,0.55);">@papermochi</div>
+      <div id="scene-dialogue" class="clip scene-host" data-composition-id="scene-dialogue" data-composition-src="compositions/scene-dialogue.html" data-start="0" data-duration="21.64" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="captions-host" class="clip" data-composition-id="captions-host" data-composition-src="compositions/captions.html" data-start="0" data-duration="21.64" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+      <audio id="bgm" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="21.64" data-volume="0.15" data-fade-in="0.5" data-fade-out="0.9" data-track-index="2"></audio>
+      <audio id="sfx-line-0" class="clip" src="assets/audio/sfx-pop.mp3" data-start="0.25" data-duration="0.2" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx-line-1" class="clip" src="assets/audio/sfx-pop.mp3" data-start="4.93" data-duration="0.2" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx-line-2" class="clip" src="assets/audio/sfx-pop.mp3" data-start="9.22" data-duration="0.2" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="sfx-line-3" class="clip" src="assets/audio/sfx-ding.mp3" data-start="12.99" data-duration="0.45" data-volume="0.4" data-track-index="3"></audio>
+      <audio id="voice" class="clip" src="assets/audio/voice.mp3" data-start="0" data-duration="20.841" data-volume="1" data-track-index="4"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
