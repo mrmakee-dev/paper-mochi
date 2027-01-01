@@ -1,0 +1,164 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: "Nunito", sans-serif;
+      color: #1F1D1A;
+    }
+    .tut-header {
+      position: absolute;
+      top: 300px;
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: #A8E6CF;
+      border: 5px solid #1F1D1A;
+      border-radius: 24px;
+      padding: 16px 42px;
+      box-shadow: 9px 9px 0 #1F1D1A;
+    }
+    .tut-steps {
+      position: absolute;
+      top: 430px;
+      width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .step-card {
+      background: #FFFDF8;
+      border: 5px solid #1F1D1A;
+      border-radius: 28px;
+      padding: 22px 30px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      box-shadow: 9px 9px 0 #1F1D1A;
+    }
+    .step-num {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      border: 4.5px solid #1F1D1A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .step-num.c1 { background: #FFD166; }
+    .step-num.c2 { background: #7EC8E3; }
+    .step-num.c3 { background: #FF8A65; }
+    .step-text-title {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .step-text-desc {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: #57524A;
+      margin-top: 4px;
+    }
+    #tut-mochi-stage {
+      position: absolute;
+      top: 890px;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #tut-mochi-stage .mochi-svg {
+      width: 330px;
+      height: 330px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-tutorial" data-width="1080" data-height="1920">
+    <div id="tut-header" class="tut-header">How It Works</div>
+
+    <div class="tut-steps">
+      <div id="tut-step-1" class="step-card">
+        <div class="step-num c1">1</div>
+        <div>
+          <div class="step-text-title">Whisper Audio Sync</div>
+          <div class="step-text-desc">Voiceover → exact word timestamps</div>
+        </div>
+      </div>
+
+      <div id="tut-step-2" class="step-card">
+        <div class="step-num c2">2</div>
+        <div>
+          <div class="step-text-title">HyperFrames + Mochi Rig</div>
+          <div class="step-text-desc">Auto-expressions &amp; cozy paper scenes</div>
+        </div>
+      </div>
+
+      <div id="tut-step-3" class="step-card">
+        <div class="step-num c3">3</div>
+        <div>
+          <div class="step-text-title">FFmpeg 9:16 Render</div>
+          <div class="step-text-desc">Crisp MP4 ready for Reels &amp; TikTok</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tut-mochi-stage"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const mochi = window.MochiRig.mount("#tut-mochi-stage", "tut-mochi");
+
+    tl.fromTo(
+      "#tut-header",
+      { opacity: 0, y: -35, scale: 0.9 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" },
+      0.05
+    );
+
+    // Mochi enters thinking, then lights up with an idea -> proud
+    mochi.enter(tl, 0.12, "thinking");
+    mochi.showEmote(tl, "idea", 1.35, 1.4);
+
+    // Step cards pop in sequentially
+    tl.fromTo(
+      "#tut-step-1",
+      { opacity: 0, x: -70, scale: 0.94 },
+      { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)" },
+      0.28
+    );
+    tl.fromTo(
+      "#tut-step-2",
+      { opacity: 0, x: 70, scale: 0.94 },
+      { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)" },
+      1.45
+    );
+    mochi.setMood(tl, "proud", 2.55);
+    tl.fromTo(
+      "#tut-step-3",
+      { opacity: 0, x: -70, scale: 0.94 },
+      { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)" },
+      2.65
+    );
+
+    mochi.talkBounce(tl, 3.1, 4.55, 0.44);
+
+    // Clean exit before 5.0s
+    tl.to(["#tut-header", "#tut-step-1", "#tut-step-2", "#tut-step-3", "#tut-mochi-stage"], {
+      opacity: 0,
+      y: -26,
+      duration: 0.24,
+      ease: "power2.in",
+    }, 4.72);
+
+    window.__timelines["scene-tutorial"] = tl;
+  </script>
+</template>

@@ -1,0 +1,17 @@
+{
+  "name": "paper-mochi",
+  "private": true,
+  "type": "module",
+  "description": "Cozy Paper 9:16 mascot video engine powered by HyperFrames, GSAP, FFmpeg, and Whisper",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mrmakee-dev/paper-mochi.git"
+  },
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.85 preview",
+    "check": "npx --yes hyperframes@0.10.85 check",
+    "render": "npx --yes hyperframes@0.10.85 render",
+    "share": "npx --yes hyperframes@0.10.85 share",
+    "sync-audio": "node scripts/pipeline.mjs"
+  }
+}
